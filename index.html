@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parkinson aday gen gezgini</title>
+<meta name="claude:search" content="İnteraktif bir biyoinformatik sonuç gezgini: STRING protein etkileşim ağında Random Walk with Restart ile sıralanmış Parkinson hastalığı aday genleri. Bir gen adı aranır; sayfa genin sırasını, bağlantılarını, hasta beyin dokusundaki ifade değişimini ve ağdaki komşuluğunu bir ölçek ve ağ çizimiyle gösterir. Gen önceliklendirme, ağ tıbbı, sistem biyolojisi portföy projesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#5d6168,#9aa0a8);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--acc2:light-dark(#c23c00,#ff7a3d);--node:light-dark(#8b9098,#6b7079)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+a{color:var(--acc2)}
+button{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:8px}
+section p.lead{color:var(--mute);max-width:70ch;margin:0 0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:36px 0 20px}
+header h1{font-size:clamp(32px,5vw,50px);letter-spacing:-.01em}
+header p{color:var(--mute);max-width:68ch;margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 28px;margin-top:24px}
+.kpis div{display:flex;flex-direction:column}
+.kpis b{font-size:28px;font-weight:500}
+.kpis span{color:var(--mute);font-size:14px}
+</style>
+<header class="w">
+  <h1>Parkinson aday gen gezgini</h1>
+  <p>Protein etkileşim ağında, bilinen 54 Parkinson genine yakınlığa göre sıralanmış 17.471 aday gen. Bir gen ara: sırasını, bağlantılarını, hasta beyin dokusundaki ifade değişimini ve ağdaki komşuluğunu gör.</p>
+  <div class="kpis num">
+    <div><b>17.525</b><span>gen, 282.864 etkileşim (STRING ≥ 700)</span></div>
+    <div><b>54</b><span>bilinen Parkinson geni (DISEASES)</span></div>
+    <div><b>%50</b><span>gizlenen genin ilk 100'de bulunma oranı</span></div>
+    <div><b>0,883</b><span>AUROC (birini dışarıda bırak testi)</span></div>
+  </div>
+</header>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;padding-bottom:44px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+.ara{position:relative}
+.ara label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+#q{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+#q:focus{outline:2px solid var(--acc);outline-offset:1px}
+#oneri{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:4px;margin-top:4px;display:none}
+#oneri button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;padding:10px 14px;min-height:44px;cursor:pointer}
+#oneri button:hover,#oneri button.on{background:var(--bg)}
+#oneri small{color:var(--mute)}
+.hizli{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:14px;color:var(--mute);align-items:center}
+.hizli button{border:1px solid var(--line);background:none;border-radius:99px;padding:4px 12px;min-height:34px;cursor:pointer}
+.hizli button:hover{border-color:var(--acc)}
+#kart{margin-top:22px}
+.ad{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ad h2{font-size:clamp(32px,4vw,44px);font-weight:700}
+.rozet{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+.rozet.pd{background:var(--acc);color:#fff;border-color:var(--acc)}
+.okuma{font-size:20px;margin:14px 0 4px}
+.okuma b{font-size:34px;font-weight:500}
+.olcek{position:relative;height:46px;margin:8px 0 4px}
+.olcek .cizgi{position:absolute;left:0;right:0;top:14px;height:2px;background:var(--ink)}
+.olcek .tik{position:absolute;top:8px;width:1px;height:14px;background:var(--ink)}
+.olcek .tik span{position:absolute;top:18px;transform:translateX(-50%);font-size:12px;color:var(--mute);white-space:nowrap}
+.olcek .ibre{position:absolute;top:0;width:3px;height:30px;margin-left:-1px;background:var(--acc);transition:left .4s}
+.olcek .ibre::before{content:"";position:absolute;top:-6px;left:-5px;border:6px solid transparent;border-top-color:var(--acc)}
+.not{font-size:13px;color:var(--mute)}
+.bilgi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:18px}
+.bilgi div{border-top:1px solid var(--line);padding-top:8px}
+.bilgi span{display:block;font-size:13px;color:var(--mute)}
+.bilgi b{font-size:22px;font-weight:500}
+.yorum{margin-top:16px;padding:12px 14px;border-left:3px solid var(--acc);background:var(--bg);font-size:15px}
+.yorum:empty{display:none}
+.agp{display:flex;flex-direction:column}
+.agp h3{font-size:15px;color:var(--mute);font-weight:400;margin-bottom:6px}
+#ag{width:100%;flex:1;min-height:380px;display:block}
+.lej{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:8px}
+.lej i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+</style>
+<div class="w top">
+  <div class="panel">
+    <div class="ara">
+      <label for="q">Gen adı ara</label>
+      <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="örn. HSPA8, DDC, SNCA" aria-autocomplete="list" aria-controls="oneri">
+      <div id="oneri" role="listbox"></div>
+    </div>
+    <div class="hizli">Örnekler:
+      <button data-g="HSPA8">HSPA8</button><button data-g="DDC">DDC</button><button data-g="SNCA">SNCA</button><button data-g="C6orf89">C6orf89</button><button data-g="TP53">TP53</button>
+    </div>
+    <div id="kart"><p class="not">Veri yükleniyor…</p></div>
+  </div>
+  <div class="panel agp">
+    <h3 id="agb">Ağdaki komşuluk</h3>
+    <svg id="ag" role="img" aria-label="Seçilen genin protein etkileşim komşuluğu"></svg>
+    <div class="lej"><span><i style="background:var(--ink)"></i>seçilen gen</span><span><i style="background:var(--acc)"></i>bilinen Parkinson geni</span><span><i style="background:var(--node)"></i>diğer komşu (RWR puanına göre)</span></div>
+  </div>
+</div>
+
+<style>
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:500;font-size:13px;color:var(--mute)}
+td.r,th.r{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--card)}
+td .pdb{display:inline-block;height:8px;background:var(--acc);border-radius:2px;vertical-align:middle;margin-right:6px}
+.neg{color:#2f6fd6}.poz{color:var(--acc2)}
+</style>
+<section>
+  <div class="w">
+    <h2>İlk 50 aday gen</h2>
+    <p class="lead">Başlangıç listesinde olmayan, ağda Parkinson genlerine en yakın genler. Bir satıra tıklayınca gen yukarıda açılır. İfade değişimi, hastalarda kontrollere göre substantia nigra'daki log2 kat değişimidir (GSE7621).</p>
+    <div class="scroll">
+      <table class="num">
+        <thead><tr><th class="r">Sıra</th><th>Gen</th><th>Parkinson komşusu</th><th class="r">Derece</th><th class="r">log2FC</th><th class="r">p</th></tr></thead>
+        <tbody id="tablo"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.yon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.yon{grid-template-columns:minmax(0,1fr)}}
+.yon h3{font-size:16px;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar .iz{height:14px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar .iz i{display:block;height:100%;background:var(--node)}
+.bar.rwr .iz i{background:var(--acc)}
+.bar b{font-weight:500;text-align:right}
+</style>
+<section>
+  <div class="w">
+    <h2>RWR, komşu sayısı kadar iyi buluyor; derecenin çok önünde</h2>
+    <p class="lead">54 Parkinson geninin her biri sırayla listeden gizlendi ve yöntemin onu 17.472 aday arasında kaçıncı sırada bulduğu ölçüldü. RWR, basit "kaç Parkinson geniyle komşu?" sayımını listenin üst kısmında yakalıyor, alt kısımlarda geçiyor; yalnızca bağlantı sayısına bakan derece ise çok geride.</p>
+    <div class="yon" id="yon"></div>
+  </div>
+</section>
+
+<style>
+.cipler{display:flex;flex-wrap:wrap;gap:8px}
+.cip{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:4px;padding:6px 10px;min-width:92px;background:var(--card);cursor:pointer;text-align:left}
+.cip:hover{border-color:var(--acc)}
+.cip b{font-weight:500}
+.cip span{font-size:12px;color:var(--mute)}
+.cip.iyi{border-left:4px solid var(--acc)}
+</style>
+<section>
+  <div class="w">
+    <h2>Gizlenen Parkinson genleri ne kadar iyi bulundu?</h2>
+    <p class="lead">Her kutu bir Parkinson genidir; altındaki sayı, gen gizlendiğinde RWR'ın onu bulduğu sıradır. Turuncu kenarlı olanlar ilk 100'de bulundu. Ağda hastalık modülüne bağlı genler iyi bulunuyor, modülden kopuk olanlar kaçırılıyor.</p>
+    <div class="cipler num" id="cipler"></div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mute);font-size:14px}
+footer ul{margin:8px 0 0;padding-left:18px}
+</style>
+<footer>
+  <div class="w">
+    <p><b style="color:var(--ink);font-weight:500">Nasıl hesaplandı?</b> Random Walk with Restart (yeniden başlama olasılığı 0,7), 54 Parkinson geninden başlayan rastgele yürüyüşün ağda her gende ne kadar zaman geçirdiğini ölçer. Puanı yüksek gen, hastalık genlerine ağda yakındır. Sıra hastalıkla ilişkiyi kanıtlamaz; deneysel doğrulama gerektiren bir aday listesidir.</p>
+    <ul>
+      <li>Ağ: STRING v12.5, <i>Homo sapiens</i>, birleşik güven skoru ≥ 700</li>
+      <li>Hastalık genleri: DISEASES (Jensen Lab), elle derlenmiş kanıtlar, DOID:14330</li>
+      <li>İfade verisi: GEO GSE7621, substantia nigra, 16 hasta ve 9 kontrol; Welch t-testi, Benjamini–Hochberg FDR</li>
+    </ul>
+    <p>Fatma Gülse Kocakaplan · Kod ve rapor: <a href="https://github.com/FGulseKocakaplan">github.com/FGulseKocakaplan</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tr = (x, d = 0) => Number(x).toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const NADAY = 17471;
+let D, byName = {}, adlar = [], cur = null, aktif = -1;
+
+function bilgi(g) {
+  const r = byName[g]; if (!r) return null;
+  return {ad: r[0], sira: r[1], skor: r[2], der: r[3], pdk: r[4], fc: r.length > 5 ? r[5] : null, p: r.length > 5 ? r[6] : null, fdr: r.length > 5 ? r[7] : null};
+}
+const fmtP = p => p == null ? '–' : p < 0.001 ? p.toExponential(1).replace('.', ',') : tr(p, 3);
+
+function olcek(sira) {
+  const L = v => Math.log10(v) / Math.log10(NADAY) * 100;
+  const tikler = [1, 10, 100, 1000].map(v => `<div class="tik" style="left:${L(v)}%"><span>${tr(v)}</span></div>`).join('') +
+    `<div class="tik" style="left:100%"><span style="transform:translateX(-100%)">${tr(NADAY)}</span></div>`;
+  return `<div class="olcek" aria-hidden="true"><div class="cizgi"></div>${tikler}<div class="ibre" style="left:${L(Math.max(sira, 1))}%"></div></div>`;
+}
+
+function kart(g) {
+  const b = bilgi(g);
+  if (!b) { $('kart').innerHTML = `<p class="not">"${esc(g)}" ağda bulunamadı. Gen sembolünü (örn. HSPA8) yazmayı dene.</p>`; return; }
+  const pd = b.sira === 0;
+  let ust;
+  if (pd) {
+    const l = D.loo[b.ad];
+    ust = `<div class="okuma">Gizlendiğinde bulunduğu sıra: <b class="num">${tr(l, l % 1 ? 1 : 0)}</b></div>` + olcek(l) +
+      `<p class="not">Bu gen başlangıç listesinde. Ölçek, gen listeden gizlenip yöntem kalan 53 genle çalıştırıldığında onu kaçıncı sırada bulduğunu gösteriyor (logaritmik).</p>`;
+  } else {
+    ust = `<div class="okuma">RWR sırası: <b class="num">${tr(b.sira)}</b> <span class="not">/ ${tr(NADAY)}</span></div>` + olcek(b.sira) +
+      `<p class="not">Logaritmik ölçek. İbre sola yaklaştıkça gen Parkinson genlerine ağda daha yakın.</p>`;
+  }
+  let ifade = 'veri yok', ifadeAlt = 'dizide tek bir gene eşlenen prob yok';
+  if (b.fc != null) {
+    const kat = Math.pow(2, b.fc);
+    ifade = (b.fc > 0 ? '+' : '') + tr(b.fc, 2);
+    ifadeAlt = kat < 1 ? `hastalarda yaklaşık %${tr((1 - kat) * 100)} daha düşük` : `hastalarda yaklaşık %${tr((kat - 1) * 100)} daha yüksek`;
+  }
+  const notlar = [];
+  if (!pd && b.der <= 2 && b.sira <= 200) notlar.push(`Bu genin ağda yalnızca ${b.der} bağlantısı var; yüksek puanı neredeyse tamamen tek komşusundan geliyor. Az bağlantılı genlerde bu yöntemin bilinen bir yanılgısı.`);
+  if (pd && b.pdk === 0) notlar.push('Bu Parkinson geninin ağda hiçbir Parkinson geniyle doğrudan bağlantısı yok, bu yüzden gizlendiğinde yöntem onu bulmakta zorlanıyor.');
+  if (b.fc != null && b.p < 0.01 && !pd) notlar.push('Hem ağ hem de hasta verisi bu geni işaret ediyor (p < 0,01). Ancak hastalıkta dopamin üreten nöronlar kaybolduğu için, bu nöronlara özgü genlerin ifadesinin düşmesi hücre kaybını da yansıtıyor olabilir.');
+  if (!pd && b.der >= 300) notlar.push('Çok bağlantılı bir merkez (hub) gen. Rastgele yürüyüş bu tür genlere kolayca uğradığı için puanı biraz şişmiş olabilir.');
+  $('kart').innerHTML = `
+    <div class="ad"><h2>${esc(b.ad)}</h2><span class="rozet${pd ? ' pd' : ''}">${pd ? 'Bilinen Parkinson geni' : 'Aday gen'}</span></div>
+    ${ust}
+    <div class="bilgi num">
+      <div><span>Parkinson geni komşusu</span><b>${b.pdk}</b></div>
+      <div><span>Derece (toplam komşu)</span><b>${tr(b.der)}</b></div>
+      <div><span>İfade değişimi (log2FC)</span><b class="${b.fc == null ? '' : b.fc < 0 ? 'neg' : 'poz'}">${ifade}</b><span>${ifadeAlt}</span></div>
+      <div><span>p / FDR</span><b>${fmtP(b.p)}</b><span>FDR ${fmtP(b.fdr)}</span></div>
+    </div>
+    <div class="yorum">${notlar.map(esc).join('<br><br>')}</div>`;
+}
+
+function ag(g) {
+  const svg = $('ag'), W = svg.clientWidth || 500, H = Math.max(svg.clientHeight, 380);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const k = D.komsuluk[g];
+  if (!k) {
+    const b = bilgi(g);
+    svg.innerHTML = `<text x="${W / 2}" y="${H / 2 - 10}" text-anchor="middle" fill="currentColor" font-size="15">${b ? 'Komşuluk çizimi Parkinson genleri ve' : ''}</text><text x="${W / 2}" y="${H / 2 + 14}" text-anchor="middle" fill="currentColor" font-size="15">${b ? 'ilk 300 aday için hazırlandı.' : ''}</text>`;
+    $('agb').textContent = 'Ağdaki komşuluk';
+    return;
+  }
+  const kume = [g, ...k.k], n = k.k.length;
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 58;
+  const pos = kume.map((_, i) => i === 0 ? [cx, cy] : [cx + R * Math.cos(-Math.PI / 2 + 2 * Math.PI * (i - 1) / n), cy + R * Math.sin(-Math.PI / 2 + 2 * Math.PI * (i - 1) / n)]);
+  const pd = x => byName[x] && byName[x][1] === 0;
+  let s = '';
+  for (let i = 1; i < kume.length; i++) s += `<line x1="${cx}" y1="${cy}" x2="${pos[i][0]}" y2="${pos[i][1]}" stroke="var(--line)" stroke-width="1.5"/>`;
+  for (const [a, b] of k.e) s += `<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}" stroke="var(--node)" stroke-opacity=".45" stroke-width="1"/>`;
+  kume.forEach((x, i) => {
+    const [px, py] = pos[i];
+    const r = i === 0 ? 11 : 8, renk = i === 0 ? 'var(--ink)' : pd(x) ? 'var(--acc)' : 'var(--node)';
+    let tx = px, ty = py, anc = 'middle';
+    if (i > 0) { const dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy); tx = px + dx / d * 16; ty = py + dy / d * 16 + 4; anc = Math.abs(dx) < 8 ? 'middle' : dx > 0 ? 'start' : 'end'; }
+    else ty = py + 30;
+    s += `<g class="dg" data-g="${esc(x)}" style="cursor:${i ? 'pointer' : 'default'}"><circle cx="${px}" cy="${py}" r="${r}" fill="${renk}" stroke="var(--card)" stroke-width="2"/><text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="${i === 0 ? 15 : 12}" font-weight="${i === 0 ? 700 : 400}" fill="currentColor">${esc(x)}</text></g>`;
+  });
+  svg.innerHTML = s;
+  const top = (D.komsuluk[g] && byName[g]) ? byName[g][3] : 0;
+  $('agb').textContent = top > n ? `${g}: ${tr(top)} komşudan Parkinson genleri ve en yüksek puanlı ${n - k.k.filter(pd).length} tanesi` : `${g}: tüm komşuları`;
+}
+
+function sec(g, yaz = true) {
+  if (!byName[g]) { const u = adlar.find(a => a.toUpperCase() === g.toUpperCase()); if (u) g = u; }
+  cur = g; kart(g); ag(g);
+  if (yaz) $('q').value = g;
+  if (byName[g] && /^[A-Za-z0-9-]+$/.test(g) && location.hash.slice(1) !== g) history.replaceState(null, '', '#' + g);
+  window.claude?.hot?.snapshot?.(() => ({g: cur}));
+}
+
+function oneriGoster() {
+  const v = $('q').value.trim().toUpperCase(), o = $('oneri');
+  if (!v) { o.style.display = 'none'; return; }
+  const bas = adlar.filter(a => a.toUpperCase().startsWith(v));
+  bas.sort((a, b) => (a.length - b.length) || a.localeCompare(b));
+  const l = bas.slice(0, 8);
+  aktif = -1;
+  if (!l.length) { o.innerHTML = '<button disabled>Eşleşen gen yok</button>'; o.style.display = 'block'; return; }
+  o.innerHTML = l.map(a => { const r = byName[a]; return `<button role="option" data-g="${esc(a)}"><span>${esc(a)}</span><small>${r[1] === 0 ? 'Parkinson geni' : 'sıra ' + tr(r[1])}</small></button>`; }).join('');
+  o.style.display = 'block';
+}
+
+function tablo() {
+  const ilk = D.genler.filter(r => r[1] > 0 && r[1] <= 50).sort((a, b) => a[1] - b[1]);
+  $('tablo').innerHTML = ilk.map(r => `<tr data-g="${esc(r[0])}"><td class="r">${r[1]}</td><td><b style="font-weight:500">${esc(r[0])}</b></td><td><span class="pdb" style="width:${r[4] * 6}px"></span>${r[4]}</td><td class="r">${tr(r[3])}</td><td class="r ${r.length > 5 ? (r[5] < 0 ? 'neg' : 'poz') : ''}">${r.length > 5 ? tr(r[5], 2) : '–'}</td><td class="r">${r.length > 5 ? fmtP(r[6]) : '–'}</td></tr>`).join('');
+}
+
+function yontem() {
+  const ad = {'RWR': 'RWR', 'Komşu sayısı': 'Komşu sayısı', 'Derece': 'Derece'};
+  const o = D.ozet;
+  const blok = (bas, key, max, fmt, ters) => `<div><h3>${bas}</h3>${o.map(m => {
+    const v = m[key], w = ters ? Math.max(4, 100 * (1 - Math.log10(v) / Math.log10(NADAY))) : 100 * v / max;
+    return `<div class="bar${m.index === 'RWR' ? ' rwr' : ''}"><span>${esc(ad[m.index] || m.index)}</span><div class="iz"><i style="width:${w}%"></i></div><b class="num">${fmt(v)}</b></div>`;
+  }).join('')}</div>`;
+  $('yon').innerHTML =
+    blok("İlk 100'de bulunma (%)", "İlk 100'de (%)", 100, v => '%' + tr(v, 1)) +
+    blok('AUROC', 'AUROC', 1, v => tr(v, 3)) +
+    blok('Ortanca sıra (kısa çubuk = kötü)', 'Ortanca sıra', 1, v => tr(v, v % 1 ? 1 : 0), true);
+}
+
+function cipler() {
+  const l = Object.entries(D.loo).sort((a, b) => a[1] - b[1]);
+  $('cipler').innerHTML = l.map(([g, v]) => `<button class="cip${v <= 100 ? ' iyi' : ''}" data-g="${esc(g)}"><b>${esc(g)}</b><span>${tr(v, v % 1 ? 1 : 0)}. sıra</span></button>`).join('');
+}
+
+$('q').addEventListener('input', oneriGoster);
+$('q').addEventListener('keydown', e => {
+  const bt = [...$('oneri').querySelectorAll('button[data-g]')];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); if (!bt.length) return;
+    aktif = (aktif + (e.key === 'ArrowDown' ? 1 : -1) + bt.length) % bt.length;
+    bt.forEach((b, i) => b.classList.toggle('on', i === aktif));
+  } else if (e.key === 'Enter') {
+    const g = aktif >= 0 ? bt[aktif].dataset.g : (bt[0]?.dataset.g || $('q').value.trim());
+    if (g) { sec(g); $('oneri').style.display = 'none'; }
+  } else if (e.key === 'Escape') $('oneri').style.display = 'none';
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-g]');
+  if (!e.target.closest('.ara')) $('oneri').style.display = 'none';
+  if (!t || t.disabled) return;
+  if (t.closest('#ag') && t.dataset.g === cur) return;
+  sec(t.dataset.g);
+  $('oneri').style.display = 'none';
+  if (t.closest('#tablo') || t.closest('#cipler')) document.querySelector('.top').scrollIntoView({behavior: 'smooth'});
+});
+addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (h && h !== cur && byName[h]) sec(h); });
+const ro = new ResizeObserver(() => { if (cur && D) ag(cur); });
+ro.observe($('ag'));
+
+fetch('veri.json').then(r => r.json()).then(d => {
+  D = d;
+  for (const r of D.genler) byName[r[0]] = r;
+  adlar = Object.keys(byName);
+  tablo(); yontem(); cipler();
+  const basla = g => sec(g || (byName[location.hash.slice(1)] ? location.hash.slice(1) : 'HSPA8'));
+  if (window.claude?.hot?.ready) window.claude.hot.ready(d => basla(d?.g)); else basla(window.claude?.hot?.data?.g);
+}).catch(() => { $('kart').innerHTML = '<p class="not">Veri yüklenemedi. Sayfayı yenilemeyi dene.</p>'; });
+}
+</script>
+</body>
+</html>
