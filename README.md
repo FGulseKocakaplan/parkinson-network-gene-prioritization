@@ -5,6 +5,7 @@ Parkinson hastalığı için aday gen keşfi, değerlendirmesi ve hasta beyin do
 verisiyle sınanması.
 
 📄 **Rapor:** [rapor.pdf](rapor.pdf)
+🔎 **Etkileşimli sonuçlar:** [Parkinson aday gen gezgini](https://fgulsekocakaplan.github.io/parkinson-network-gene-prioritization/): bir gen adı arayıp sırasını, komşuluğunu ve hasta verisindeki değişimini görebilirsiniz.
 
 ## Öne çıkan sonuçlar
 - Bilinen 54 Parkinson geni ağda bir **hastalık modülü** oluşturuyor:
